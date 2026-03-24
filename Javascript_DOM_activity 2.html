@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <title>Activity 2 - Vanilla JS DOM</title>
+</head>
+<body>
+    <h2>Calculate the Volume of a Sphere</h2>
+    <form id="form">
+        <label for="radius">Radius:</label>
+        <input type="number" id="radius" step="any" required>
+        <button type="submit">Calculate</button>
+    </form>
+    <p id="output"></p>
+
+    <script>
+        document.getElementById("form").onsubmit = function(e) {
+            e.preventDefault();
+            const radius = parseFloat(document.getElementById("radius").value);
+            if (isNaN(radius) || radius < 0) {
+                document.getElementById("output").textContent = "Please enter a valid non-negative radius.";
+                return;
+            }
+            const volume = (4/3) * Math.PI * Math.pow(radius, 3);
+            document.getElementById("output").textContent = 
+            `The volume of the sphere with radius ${radius} is ${volume.toFixed(2)} m³`;
+        };
+    </script>
+</body>
+</html>

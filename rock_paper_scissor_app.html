@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Rock Paper Scissors Game</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; margin-top: 40px; }
+    .choices button {
+      font-size: 40px;
+      margin: 10px;
+      border: none;
+      background: none;
+      cursor: pointer;
+    }
+    .choices button:active {
+      transform: scale(0.95);
+    }
+    #result { font-size: 1.5em; margin: 20px 0 8px; }
+    #score { font-size: 1.2em; margin-top: 16px; }
+    #computer-choice-img { font-size: 56px; margin: 16px auto 8px; display: block; }
+    #label-computer-choice { font-weight: bold; font-size: 1.1em; }
+  </style>
+</head>
+<body>
+  <h1>Rock Paper Scissors</h1>
+  <div class="choices">
+    <button id="rock" title="Rock">✊</button>
+    <button id="paper" title="Paper">✋</button>
+    <button id="scissors" title="Scissors">✌️</button>
+  </div>
+  
+  <div id="label-computer-choice" style="display:none;">Computer chose:</div>
+  <span id="computer-choice-img"></span>
+  
+  <div id="result"></div>
+  <div id="score">
+    You: <span id="user-score">0</span>
+    &nbsp;|&nbsp;
+    Computer: <span id="comp-score">0</span>
+    &nbsp;|&nbsp;
+    Draws: <span id="draws">0</span>
+  </div>
+
+  <script>
+    const choices = ['rock', 'paper', 'scissors'];
+    const emojis = { rock: '✊', paper: '✋', scissors: '✌️' };
+    let userScore = 0, compScore = 0, draws = 0;
+
+    const outcomes = {
+      rock:     { rock: 'draw', paper: 'lose', scissors: 'win' },
+      paper:    { rock: 'win', paper: 'draw', scissors: 'lose' },
+      scissors: { rock: 'lose', paper: 'win', scissors: 'draw' }
+    };
+
+    document.querySelectorAll('.choices button').forEach(btn => {
+      btn.onclick = function() {
+        const userChoice = btn.id;
+        const compChoice = choices[Math.floor(Math.random() * 3)];
+        const result = outcomes[userChoice][compChoice];
+
+        // Show computer's hand image and label
+        document.getElementById('label-computer-choice').style.display = 'inline';
+        document.getElementById('computer-choice-img').textContent = emojis[compChoice];
+
+        let message = `You chose <b>${userChoice}</b>. Computer chose <b>${compChoice}</b>. `;
+        if (result === 'win') {
+          userScore++;    message += '<span style="color:green;">You win!</span>';
+        } else if (result === 'lose') {
+          compScore++;    message += '<span style="color:red;">You lose!</span>';
+        } else {
+          draws++;        message += '<span style="color:orange;">It\'s a draw!</span>';
+        }
+
+        document.getElementById('result').innerHTML = message;
+        document.getElementById('user-score').textContent = userScore;
+        document.getElementById('comp-score').textContent = compScore;
+        document.getElementById('draws').textContent = draws;
+
+        // Reset result display and computer hand image after 1.5s for the next round
+        setTimeout(() => {
+          document.getElementById('result').innerHTML = '';
+          document.getElementById('label-computer-choice').style.display = 'none';
+          document.getElementById('computer-choice-img').textContent = '';
+        }, 2500);
+      };
+    });
+  </script>
+</body>
+</html>
